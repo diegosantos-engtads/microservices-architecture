@@ -1,0 +1,64 @@
+services:
+  api-gateway:
+    build: ./gateway
+    container_name: api-gateway
+    ports:
+      - '3000:3000'
+    env_file: ./gateway/.env
+    depends_on:
+      - users-service
+      - orders-service
+    networks:
+      - micro_net
+
+  users-service:
+    build: ./users-service
+    container_name: users-service
+    ports:
+      - '3001:3001'
+    env_file: ./users-service/.env
+    depends_on:
+      - mongo-users
+    networks:
+      - micro_net
+
+  mongo-users:
+    image: mongo:7
+    container_name: mongo-users
+    restart: always
+    ports:
+      - '27018:27017'
+    volumes:
+      - users_data:/data/db
+    networks:
+      - micro_net
+
+  orders-service:
+    build: ./orders-service
+    container_name: orders-service
+    ports:
+      - '3002:3002'
+    env_file: ./orders-service/.env
+    depends_on:
+      - mongo-orders
+    networks:
+      - micro_net
+
+  mongo-orders:
+    image: mongo:7
+    container_name: mongo-orders
+    restart: always
+    ports:
+      - '27020:27017'
+    volumes:
+      - orders_data:/data/db
+    networks:
+      - micro_net
+
+volumes:
+  users_data:
+  orders_data:
+
+networks:
+  micro_net:
+    driver: bridge

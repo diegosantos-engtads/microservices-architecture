@@ -1,0 +1,23 @@
+# Node
+node_modules
+dist
+npm-debug.log
+yarn-error.log
+
+# Docker
+*.pid
+volumes
+**/mongo_data
+**/mongodata
+**/users_data
+**/orders_data
+
+# Environment files
+*.env
+
+# Build
+**/dist
+
+# System
+.DS_Store
+Thumbs.db
